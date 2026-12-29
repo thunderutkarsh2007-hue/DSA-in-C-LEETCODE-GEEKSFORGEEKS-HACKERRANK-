@@ -25,7 +25,7 @@ Bit Difference (GFG): https://www.geeksforgeeks.org/problems/bit-difference-1587
 // Q) toggle every character
 
 if (ch>='a' && ch<='z') ch=ch-'a'+'A';
-if (ch>='A' && ch<='Z') ch=ch-'A'+'a';
+if (ch>='A' && ch<='Z') ch=ch-'A'+'a';                    
 //https://leetcode.com/problems/to-lower-case/submissions/2215925289/
 
 // Q) Armstrong number
