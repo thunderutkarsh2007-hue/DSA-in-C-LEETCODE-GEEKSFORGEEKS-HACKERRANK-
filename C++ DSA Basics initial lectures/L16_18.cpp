@@ -224,3 +224,176 @@ Video: http://www.youtube.com/watch?v=567332frcF0
   - Constraints Tip: Always read value constraints! If all array values are
     positive (e.g., 1 to 10^5), initializing with
     */
+
+    /*
+================================================================================
+        STUDY NOTES: LECTURE 18 — TIME & SPACE COMPLEXITY (ZERO TO ADVANCE)
+================================================================================
+Video: https://www.youtube.com/watch?v=hUdqNPhXOh4
+
+--------------------------------------------------------------------------------
+1. WHAT IS TIME COMPLEXITY? (AND WHAT IT IS NOT)
+--------------------------------------------------------------------------------
+- Myth: Time complexity is the exact time (seconds/ms) a program takes to run.
+- Why seconds fail: The same code runs at different speeds on an old laptop vs.
+  a supercomputer, or under different CPU loads/compilers.
+- Actual Definition: Time Complexity is the RATE OF GROWTH of the number of
+  elementary operations as a function of the input size (N).
+- Goal: A machine-independent way to compare algorithms (e.g., why two-pointer
+  or sum-formula solutions beat brute force when N = 10^5 or 10^8).
+
+--------------------------------------------------------------------------------
+2. THE THREE ASYMPTOTIC NOTATIONS
+--------------------------------------------------------------------------------
+1. Big-O Notation   -> O(...)      [Worst Case / Upper Bound]
+   - Maximum steps an algorithm can take (e.g., Linear Search when target is at
+     the end or absent -> O(N)).
+   - Most important for interviews & online judges: guarantees your code will
+     NEVER perform worse than this bound.
+
+2. Omega Notation   -> Omega(...)  [Best Case / Lower Bound]
+   - Minimum steps an algorithm can take (e.g., Linear Search when target is at
+     index 0 -> Omega(1)).
+
+3. Theta Notation   -> Theta(...)  [Average Case / Tight Bound]
+   - Used when upper and lower bounds grow at the exact same rate (e.g., Sum of
+     an array ALWAYS visits all N elements -> Theta(N)).
+
+--------------------------------------------------------------------------------
+3. THE 4 GOLDEN RULES FOR COMPUTING BIG-O
+--------------------------------------------------------------------------------
+Example: Suppose an algorithm takes T(N) = 3*N^2 + 5*N + 12 operations.
+1. Always analyze the WORST CASE (unless specified otherwise).
+2. Drop constant multipliers: 3*N^2 -> N^2, 5*N -> N, 12 -> 1.
+3. Drop lower-order (non-dominant) terms: keep ONLY the fastest-growing term.
+   -> 3*N^2 + 5*N + 12  ==>  O(N^2).
+4. Never merge independent input variables (N and M):
+   - Sequential loops (0..N then 0..M) -> O(N + M)
+   - Nested loops     (0..N inside 0..M) -> O(N * M)
+
+--------------------------------------------------------------------------------
+4. COMPLEXITY HIERARCHY (FASTEST -> SLOWEST)
+--------------------------------------------------------------------------------
+O(1) < O(log N) < O(sqrt(N)) < O(N) < O(N log N) < O(N^2) < O(N^3) < O(2^N) < O(N!)
+
+ONLINE JUDGE CHEAT SHEET (~10^8 operations allowed per second):
+- N <= 10 - 12      -> O(N!)           (Permutations, N-Queens)
+- N <= 20 - 25      -> O(2^N)          (Subsets, Backtracking)
+- N <= 500          -> O(N^3)          (Triple nested loops)
+- N <= 10^3 - 10^4  -> O(N^2)          (Double nested loops, basic sorting)
+- N <= 10^5 - 10^6  -> O(N log N)/O(N) (Merge/Quick Sort, Two Pointers)
+- N <= 10^8         -> O(N) tight / O(sqrt(N)) / O(log N)
+- N <= 10^18        -> O(log N) / O(1) (Binary Search, Fast Power, Math Formula)
+
+--------------------------------------------------------------------------------
+5. 10 CLASSIC LOOP COMPLEXITY PATTERNS
+--------------------------------------------------------------------------------
+ 1. Fixed loop: for (i = 0; i < 100; i++)                  -> O(1)
+ 2. Single linear loop: for (i = 0; i < n; i++)            -> O(N)
+ 3. Step-by-k loop: for (i = 0; i < n; i += 2)             -> O(N)   (N/2 -> N)
+ 4. Two sequential loops: (0..n) then (0..n)               -> O(N)   (2N -> N)
+ 5. Two independent loops: (0..n) then (0..m)              -> O(N + M)
+ 6. Standard nested loop: i=0..n-1, j=0..n-1               -> O(N^2)
+ 7. Triangular nested loop: i=0..n-1, j=0..i               -> O(N^2) (N(N+1)/2)
+ 8. Logarithmic loop: for (i = 1; i < n; i *= 2)           -> O(log N)
+ 9. Square root loop: for (i = 1; i * i <= n; i++)         -> O(sqrt(N))
+10. Linear + Log nested: i=0..n-1, j=1..n (j *= 2)         -> O(N log N)
+
+BONUS (Harmonic Series):
+    for (i = 1; i <= n; i++)
+        for (j = 1; j <= n; j += i)
+    Total ops = N + N/2 + N/3 + ... + N/N = N * ln(N)      -> O(N log N)
+
+--------------------------------------------------------------------------------
+6. SPACE COMPLEXITY (AUXILIARY VS. TOTAL SPACE)
+--------------------------------------------------------------------------------
+Total Space Complexity = Input Space + Auxiliary Space
+
+- Input Space:     Memory needed just to store the given input (e.g., arr[n] -> O(N)).
+- Auxiliary Space: EXTRA temporary memory your algorithm allocates (temp arrays,
+                   vectors, hash maps, recursion call stack).
+- Interview Rule:  When asked for "Space Complexity", interviewers almost always
+                   mean AUXILIARY SPACE.
+
+Examples from Lecture 17:
+- Reverse Array using temp[n]:       Auxiliary Space = O(N)
+- Reverse Array using Two Pointers:  Auxiliary Space = O(1)  (only start & end)
+- Fibonacci using arr[n]:            Auxiliary Space = O(N)
+- Fibonacci using 3 variables:       Auxiliary Space = O(1)
+- Creating an N x N 2D matrix:       Auxiliary Space = O(N^2)
+================================================================================
+*/
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n = 1000; // Try changing n to 100, 1000, or 10000 to see how ops scale!
+    cout << "=== Operation Count Comparison for N = " << n << " ===\n\n";
+
+    // 1. O(1) — Constant Time
+    long long ops = 0;
+    for (int i = 0; i < 10; i++) {
+        ops++;
+    }
+    cout << "1. O(1)         [fixed 10]       -> " << ops << " ops\n";
+
+    // 2. O(log N) — Logarithmic Time (doubling / halving)
+    ops = 0;
+    for (int i = 1; i < n; i *= 2) {
+        ops++;
+    }
+    cout << "2. O(log N)     [i *= 2]         -> " << ops << " ops\n";
+
+    // 3. O(sqrt(N)) — Square Root Time
+    ops = 0;
+    for (int i = 1; i * i <= n; i++) {
+        ops++;
+    }
+    cout << "3. O(sqrt(N))   [i * i <= n]     -> " << ops << " ops\n";
+
+    // 4. O(N) — Linear Time
+    ops = 0;
+    for (int i = 0; i < n; i++) {
+        ops++;
+    }
+    cout << "4. O(N)         [0..n-1]         -> " << ops << " ops\n";
+
+    // 5. O(N log N) — Linearithmic Time (Linear outer + Log inner)
+    ops = 0;
+    for (int i = 0; i < n; i++) {
+        for (int j = 1; j < n; j *= 2) {
+            ops++;
+        }
+    }
+    cout << "5. O(N log N)   [N * log N]      -> " << ops << " ops\n";
+
+    // 6. O(N log N) — Harmonic Series Bonus Pattern
+    ops = 0;
+    for (int i = 1; i <= n; i++) {
+        for (int j = 1; j <= n; j += i) {
+            ops++;
+        }
+    }
+    cout << "6. O(N log N)   [Harmonic j+=i]  -> " << ops << " ops\n";
+
+    // 7. O(N^2) — Triangular Nested Loop: N*(N+1)/2
+    ops = 0;
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j <= i; j++) {
+            ops++;
+        }
+    }
+    cout << "7. O(N^2)       [Triangular]     -> " << ops << " ops\n";
+
+    // 8. O(N^2) — Full Nested Loop: N * N
+    ops = 0;
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < n; j++) {
+            ops++;
+        }
+    }
+    cout << "8. O(N^2)       [Full N x N]     -> " << ops << " ops\n";
+
+    return 0;
+}
